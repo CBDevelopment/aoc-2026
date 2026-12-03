@@ -1,6 +1,39 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "helpers.h"
+#include <string.h>
+
+FILE* open_file(const char* filename) {
+    FILE* fptr = fopen(filename, "r");
+    return fptr;
+}
+
+char* repeat_char(char c, int count) {
+    char* str = malloc(count + 1);
+    if (str == NULL) return NULL;
+
+    memset(str, c, count);
+    str[count] = '\0';
+    return str;
+}
+
+void reverse_str(char* str) {
+    if (str == NULL) return;
+
+    size_t len = strlen(str);
+    if (len < 2) return;
+
+    size_t i = 0;
+    size_t j = len - 1;
+
+    while (i < j) {
+        char tmp = str[i];
+        str[i] = str[j];
+        str[j] = tmp;
+        i++;
+        j--;
+    }
+}
 
 int* read_ids(FILE *fptr, int *id_count) {
     // Define the array as we go
