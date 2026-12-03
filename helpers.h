@@ -1,6 +1,8 @@
 #ifndef HELPERS_H
 #define HELPERS_H
 
+char* read_dynamic_line(FILE* fptr);
+
 void merge_sort(int *arr, int l, int r);
 
 int* read_ids(FILE *fptr, int *id_count);

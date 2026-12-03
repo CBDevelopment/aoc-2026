@@ -8,6 +8,40 @@ FILE* open_file(const char* filename) {
     return fptr;
 }
 
+char* read_dynamic_line(FILE* fptr) {
+    size_t capacity = 256;
+    size_t str_len = 0;
+
+    char* buffer = malloc(capacity);
+    if (buffer == NULL) return NULL;
+
+    while(fgets(buffer + str_len, capacity - str_len, fptr) != NULL) {
+        str_len += strlen(buffer + str_len);
+
+        // Stop at new line
+        if (str_len > 0 && buffer[str_len - 1] == '\n') {
+            break;
+        }
+
+        // Double the capacity since the buffer is full
+        capacity *= 2;
+        char* temp = realloc(buffer, capacity);
+        if (temp == NULL) {
+            free(buffer);
+            return NULL;
+        }
+        buffer = temp;
+    }
+
+    // If the line was empty or error, free
+    if (str_len == 0) {
+        free(buffer);
+        return NULL;
+    }
+
+    return buffer;
+}
+
 char* repeat_char(char c, int count) {
     char* str = malloc(count + 1);
     if (str == NULL) return NULL;
