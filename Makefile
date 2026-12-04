@@ -1,5 +1,5 @@
 CC     = gcc
-CFLAGS = -Wall -Wextra -I.
+CFLAGS = -Wall -Wextra -Wpedantic -Wshadow -Wconversion -g -O0 -I.
 
 dec%/main: dec%/main.c helpers.c helpers.h
 	$(CC) $(CFLAGS) $< helpers.c -o $@
